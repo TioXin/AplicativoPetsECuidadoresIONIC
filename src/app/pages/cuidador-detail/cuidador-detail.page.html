@@ -1,0 +1,42 @@
+<ion-header>
+  <ion-toolbar color="primary">
+    <ion-buttons slot="start">
+      <ion-back-button defaultHref="/cuidadores"></ion-back-button>
+    </ion-buttons>
+    <ion-title>{{ ehItemNovo ? 'Adicionar Novo Cuidador' : 'Editar Cuidador' }}</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="ion-padding">
+  <form #form="ngForm" (ngSubmit)="saveCuidador()">
+
+    <ion-item>
+      <ion-label position="floating">Nome</ion-label>
+      <ion-input type="text" [(ngModel)]="cuidador.nome" name="nome" required></ion-input>
+    </ion-item>
+
+    <ion-item>
+      <ion-label position="floating">Telefone</ion-label>
+      <ion-input type="tel" [(ngModel)]="cuidador.telefone" name="telefone" required></ion-input>
+    </ion-item>
+
+    <ion-item>
+      <ion-label position="floating">E-mail</ion-label>
+      <ion-input type="email" [(ngModel)]="cuidador.email" name="email"></ion-input>
+    </ion-item>
+
+    <ion-item>
+      <ion-label position="floating">Experiência</ion-label>
+      <ion-textarea rows="4" [(ngModel)]="cuidador.experiencia" name="experiencia"></ion-textarea>
+    </ion-item>
+
+    <ion-item>
+      <ion-label position="floating">Disponibilidade</ion-label>
+      <ion-input type="text" [(ngModel)]="cuidador.disponibilidade" name="disponibilidade"></ion-input>
+    </ion-item>
+
+    <ion-button expand="full" type="submit" [disabled]="!form.valid" class="ion-margin-top">
+      Salvar
+    </ion-button>
+  </form>
+</ion-content>
